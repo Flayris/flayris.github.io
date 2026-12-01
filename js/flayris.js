@@ -362,3 +362,30 @@ document.querySelectorAll('.cornice img').forEach(function(img){
     if (Math.abs(dx) > 50) mostra(ora + (dx < 0 ? 1 : -1));
   });
 })();
+
+/* case study: il bottone apre il pannello del processo sopra la pagina.
+   Si chiude con la X, con Esc o cliccando fuori dal foglio; la pagina sotto non scorre */
+(function(){
+  var aperti = document.querySelectorAll('.caso-apri');
+  if (!aperti.length) return;
+  var radice = document.documentElement, da = null;
+  aperti.forEach(function(b){
+    var d = document.getElementById(b.dataset.caso);
+    if (!d || !d.showModal) return;
+    b.addEventListener('click', function(){
+      da = b;
+      d.showModal();
+      d.scrollTop = 0;
+      radice.classList.add('caso-aperto');
+      d.querySelector('.caso-chiudi').focus();
+    });
+  });
+  document.querySelectorAll('dialog.caso').forEach(function(d){
+    d.querySelector('.caso-chiudi').addEventListener('click', function(){ d.close(); });
+    d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+    d.addEventListener('close', function(){
+      radice.classList.remove('caso-aperto');
+      if (da) da.focus({preventScroll:true});
+    });
+  });
+})();
