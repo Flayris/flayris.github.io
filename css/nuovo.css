@@ -390,8 +390,8 @@ html.caso-aperto{overflow:hidden}
 .caso-figure figcaption{margin-top:.55rem;font-size:.82rem;color:var(--cenere);text-align:center}
 .caso-figure figcaption.scartata{text-decoration:line-through;text-decoration-color:var(--magenta)}
 .caso-figure figure:has(.scartata) img{opacity:.45;filter:grayscale(.6)}
-.caso-figure.telefoni{grid-template-columns:repeat(auto-fit,minmax(130px,190px));justify-content:center;align-items:center}
-.caso-figure.telefoni img{border-radius:16px;border:2px solid rgba(142,148,188,.3)}
+.caso-figure.telefoni{grid-template-columns:repeat(auto-fit,minmax(130px,190px));justify-content:center;align-items:start}
+.caso-figure.telefoni img{border-radius:16px;border:2px solid rgba(142,148,188,.3);aspect-ratio:.46;object-fit:contain;background:#04041a}
 .caso-figure.largo{justify-items:center}
 .caso-figure.largo.stretto figure{max-width:24rem}
 .caso-figure.coppia{grid-template-columns:repeat(2,minmax(0,1fr))}
